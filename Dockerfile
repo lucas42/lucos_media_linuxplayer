@@ -6,7 +6,7 @@ RUN apt-get update
 RUN apt-get install mplayer -y
 WORKDIR /usr/src/app
 COPY package* ./
-RUN npm install
+RUN npm ci
 
 COPY src src
 
