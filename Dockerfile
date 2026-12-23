@@ -1,4 +1,4 @@
-FROM node:26-bookworm
+FROM node:26.15.1-bookworm
 ARG VERSION
 ENV VERSION=$VERSION
 
