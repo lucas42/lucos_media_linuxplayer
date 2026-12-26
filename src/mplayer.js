@@ -90,7 +90,8 @@ function processData(buffer, isError) {
 	const allData = buffer.toString();
 	// data may contain multiple lines at once, so split them and process line-by-line
 	allData.split("\n").forEach(singleLine => {
-		const data = singleLine.trim();
+		// mplayer echoes the authenticated media URL, so strip credentials before anything logs or forwards it
+		const data = singleLine.trim().replace(/(\bhttps?:\/\/)[^\/\s]*@/g, '$1');
 		if (!data) return;
 		const event = parseLine(data, isError);
 		if (event.type === 'playing') {
